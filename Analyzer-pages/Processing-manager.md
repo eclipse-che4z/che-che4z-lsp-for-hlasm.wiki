@@ -28,19 +28,19 @@ Following objects passed by analyzer serve as an input for the processing manage
 
 As the processing of the HLASM source file is rather complicated, we define a complex set of abstraction objects over the complicated assembling of HLASM language:
 
-- **Statement provider**
-(see \[lab06:sect_prov\]) is able to produce `statement` structures. Its functionality is to provide statements from its various statement sources (e.g., a source file for Opencode provider, a macro/copy definition for Macro/Copy provider).
+- **[[Statement provider|Statement providers]]**
+Statement provider is able to produce `statement` structures. Its functionality is to provide statements from its various statement sources (e.g., a source file for Opencode provider, a macro/copy definition for Macro/Copy provider).
 
-- **Statement processor**
-(see \[lab06:sect_proc\]) is an object that takes statement structures from a provider. Then, it performs a specific action with the acquired statement; namely, stores it into macro/copy definition (*Macro/Copy processor*) or looks for sequence symbol (*Lookahed processor*) or performs contained instruction (*Opencode processor*).
+- **[[Statement processor|Statement processors]]**
+Statement processor is an object that takes statement structures from a provider. Then, it performs a specific action with the acquired statement; namely, stores it into macro/copy definition (*Macro/Copy processor*) or looks for sequence symbol (*Lookahed processor*) or performs contained instruction (*Opencode processor*).
 
-- **Instruction processors**
-(see \[lab06:instr_proc\]) help opencode statement processor in performing actions with the instructions contained in a statement. Each one of four instruction processors (Macro, Assembler, Machine and Conditional Assembly IP) processes separate sub-set of a broad set of HLASM instructions.
+- **[[Instruction processors]]**
+Instruction processors help opencode statement processor in performing actions with the instructions contained in a statement. Each one of four instruction processors (Macro, Assembler, Machine and Conditional Assembly IP) processes separate sub-set of a broad set of HLASM instructions.
 
-- **Instruction format validators**
-(see \[checker\]) are used by instruction processors. As an input, they take operands of an instruction and serve to validate their correctness.
+- **[[Instruction format validators|Instruction format validation]]**
+Instruction format validators are used by instruction processors. As an input, they take operands of an instruction and serve to validate their correctness.
 
-Processing manager encapsulates above mentioned objects and determines which processor/provider will be used next (see \[fig06:proc_mngr\]).
+Processing manager encapsulates above mentioned objects and determines which processor/provider will be used next.
 
 ### The main loop of manager
 
@@ -52,7 +52,7 @@ When provider ends its statement stream or processor finishes its work, it is re
 
 1.  When a processor finishes its work, the next processor is selected from the array.
 
-2.  When a provider finishes — before the next provider is selected from the array — manager checks whether it triggers the termination of the current processor as well (see *terminal condition* in \[lab06:sect_proc\]). If true, perform rule 1, otherwise the current processor stays active.
+2.  When a provider finishes — before the next provider is selected from the array — manager checks whether it triggers the termination of the current processor as well (see *terminal condition* in the table at the end of [[Statement processors]]). If true, perform rule 1, otherwise the current processor stays active.
 
 ### Initial state of manager
 
