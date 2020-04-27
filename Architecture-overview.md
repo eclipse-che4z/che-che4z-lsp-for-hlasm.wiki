@@ -1,14 +1,14 @@
 <img src="img/language-server-sequence.png" alt="LSP session example. (source: https://microsoft.github.io/language-server-protocol/overview )" />
 
-<img src="img/hlasm_architecture.svg" alt="The architecture of HLASM Plugin" />
-
 The architecture is based on the way modern code editors and IDEs are extended to support additional languages. We chose to implement [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) (LSP), which is supported by a majority of contemporary editors.
 
-In LSP, the two parties that communicate are called a *client* and a *language server*. A simple example is displayed in \[fig04:LSP\] The client runs as a part of an editor. The language server may be a standalone application that is connected to the client by a pipe or TCP. All language-specific user actions (for example the Go to definition command) are transformed into standard LSP messages and are sent to the language server. The language server then analyzes the source code and sends back a response, which is then interpreted and presented to the user in editor-specific way. This architecture makes possible to only have one LSP client implementation for each code editor, which may be reused by all programming languages. And vice versa, every language server may be easily used by any editor that has an implementation of the LSP client.
+In LSP, the two parties that communicate are called a *client* and a *language server*. A simple example is displayed in the picture above. The client runs as a part of an editor. The language server may be a standalone application that is connected to the client by a pipe or TCP. All language-specific user actions (for example the Go to definition command) are transformed into standard LSP messages and are sent to the language server. The language server then analyzes the source code and sends back a response, which is then interpreted and presented to the user in editor-specific way. This architecture makes possible to only have one LSP client implementation for each code editor, which may be reused by all programming languages. And vice versa, every language server may be easily used by any editor that has an implementation of the LSP client.
 
 To add support for HLASM, we have implemented the LSP language server and written a lightweight extension to an editor, which uses an already existing implementation of the LSP client. To implement source code highlighting, we had to extend the protocol with a new notification. This notification is used for transferring information from the language server to the VS Code client, which is extended to highlight code in editor based on the incoming custom notifications.
 
-In this chapter, we further decompose the project into smaller components and describe their relations. The two main components are the parser library and the language server — an executable application that uses the parser library. An overview of the architecture is pictured in \[fig04:arch\]. The architecture of whole project is shown in \[all\_arch\]
+In this chapter, we further decompose the project into smaller components and describe their relations. The two main components are the parser library and the language server — an executable application that uses the parser library. An overview of the architecture is in the picture below. The architecture of whole project is shown in [[Architecture visualization]].
+
+<img src="img/hlasm_architecture.svg" alt="The architecture of HLASM Plugin" />
 
 Language server component
 -------------------------

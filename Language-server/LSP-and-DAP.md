@@ -43,7 +43,7 @@ The raw messages have HTTP-like headers. The only mandatory header is `Content-L
 
 Inside the JSON, there is a name of the method to be invoked and parameters to pass to the method. In this case, the client is sending a notification that file `C:/Users/admin/Documents/source.hlasm` was closed in the editor by the user. As it is a notification, there must not be any response.
 
-On top of this basic protocol, LSP defines methods and their semantics to cover common functionality that users expect when programming in an editor. List of all methods implemented in the language server can be found in \[LSP\_methods\].
+On top of this basic protocol, LSP defines methods and their semantics to cover common functionality that users expect when programming in an editor. List of all methods implemented in the language server can be found in [[LSP and DAP server]].
 
 DAP
 ---
