@@ -9,13 +9,9 @@ The workspace manager provides API for handling various workspace management (e.
 The representation of workspace deals with the relations between its files (dependencies) upon parse request and propagates the parsing further into analyzer. It also retrieves data from the configuration files and it is used for resolving dependency searches by implementing parse library provider.
 
 #### Processor group representation  
-   
-
 The representation of a processor group uses the API of libraries to search for their dependencies. Currently, we only support local libraries, which utilize the file manager for their file information retrieval.
 
 #### File manager  
-   
-
 The file manager is used by multiple components to handle file management and file searches. It also distinguishes and does conversions between regular files and processor files, which may be used for parsing.
 
 #### Analyzer  
