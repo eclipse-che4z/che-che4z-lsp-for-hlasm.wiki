@@ -1,4 +1,4 @@
-\[macro\_tracer\] The macro tracer allows the user to track how the HLASM source code is assembled in experience similar to common debugging tools. The user is able to see step by step how CA instructions are interpreted and how macros are expanded.
+The macro tracer allows the user to track how the HLASM source code is assembled in experience similar to common debugging tools. The user is able to see step by step how CA instructions are interpreted and how macros are expanded.
 
 This is achieved by implementing the Debug Adapter Protocol. The protocol itself is implemented in the language server component, which uses the macro tracer component.
 
@@ -34,7 +34,7 @@ Macro tracer architecture
 
 <img src="img/macro_tracer_arch.svg" alt="Architecture of the macro tracer" />
 
-The macro tracer architecture is shown in \[macro\_tracer\_arch\].
+The macro tracer architecture is shown above.
 
 `Debugger` is a class that encapsulates all macro tracer functionality. It starts the standard analysis provided by the `analyzer` component in a special thread. The `debugger` implements the `processor_tracer` interface, which allows it to receive a notification every time a statement is about to be processed.
 

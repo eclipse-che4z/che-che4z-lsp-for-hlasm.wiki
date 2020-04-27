@@ -9,7 +9,7 @@ Standard LSP Extension
 
 The core of the extension is an activation event which starts the plugin for VSCode.
 
-Upon activation, *Language Client* and *Language server* \[chap:lang\_server\] are started as child processes of VSCode and a pipe is open for their communication. The LSP communication and its features are handled by the *vscodelc* package.
+Upon activation, *Language Client* and *[[Language server]]* are started as child processes of VSCode and a pipe is open for their communication. The LSP communication and its features are handled by the *vscodelc* package.
 
 To be independent of pipes, we have added an option to use TCP, which assigns a random free port for TCP communication.
 
@@ -25,7 +25,7 @@ To simplify the work with HLASM in modern editors, several features are added to
 
 ### Language Detection
 
-\[section:wildcard\] The usual workflow with the extension begins with downloading HLASM source codes from mainframe. Typically, these files will not have any file extension and even if they do, they might differ across various products.
+The usual workflow with the extension begins with downloading HLASM source codes from mainframe. Typically, these files will not have any file extension and even if they do, they might differ across various products.
 
 To cope with this problem, there are several mechanisms that help the user to recognize the file as HLASM automatically:
 
@@ -75,6 +75,6 @@ In case of HLASM, a semantic (server-side) highlighting is desired. The multi-la
 
 Based on the open [pull request to the VSCode Language Server](https://github.com/microsoft/vscode-languageserver-node/pull/367/files), we added *semanticHighlighting* as an extra feature of LSP. This feature works in a very similar manner, implementing the LSP interfaces that VSCode provides. It works as a notification from the server to the client, containing ranges inside the document and their respective tokens (e.g. instruction, label, parameter, comment,..).
 
-On top of that, we extended *semanticHighlighting* to *ASMsemanticHighlighting*, which adds the ability to notify the client about a new code layout, specifically begin, continuation and continue columns. These fields can be set in the HLASM code (via ICTL instruction) and are required for the *Continuation Handling* feature to work properly. Our client-server communication is shown in \[fig08:lsp\].
+On top of that, we extended *semanticHighlighting* to *ASMsemanticHighlighting*, which adds the ability to notify the client about a new code layout, specifically begin, continuation and continue columns. These fields can be set in the HLASM code (via ICTL instruction) and are required for the *Continuation Handling* feature to work properly. Our client-server communication is shown in the figure below.
 
 <img src="img/lsp_addition.svg" alt="The addition of semantic highlighting to the LSP communication." />
