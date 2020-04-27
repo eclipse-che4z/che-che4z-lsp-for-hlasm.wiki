@@ -3,9 +3,7 @@ Due to the macro definitions, copy file includes and statement generation, it is
 In contrary to statement processors, statement providers are ordered based on the priority (lower index, greater priority):
 
 1.  Macro definition statement provider
-
 2.  Copy definition statement provider
-
 3.  Opencode statement provider
 
 In each iteration of processing manager (see \[lab06:mngr_loop\]), providers are asked whether they have statements to provide based on the ordering. That is because after each iteration, a provider with greater priority than the previously used one can be activated.
