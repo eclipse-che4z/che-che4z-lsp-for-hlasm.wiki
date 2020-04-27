@@ -1,4 +1,4 @@
-<img src="../img/lang_server.svg" alt="Architecture of language server." />
+<img src="img/lang_server.svg" alt="Architecture of language server." />
 
 The architecture of the Language server component is illustrated in the picture above. It communicates on the standard input/output via LSP with the LSP client and listens on a TCP port to provide DAP support for the macro tracer. The TCP communication is wrapped by class `tcp_handler`, which abstracts from the complexity of communicating through TCP/IP.
 
@@ -15,7 +15,7 @@ There are two implementations of the abstract `server` class: [`lsp_server`](htt
 Example: hover request handling
 -------------------------------
 
-<img src="../img/hover_sequence.svg" alt="A sequence diagram showing processing of the hover request." />
+<img src="img/hover_sequence.svg" alt="A sequence diagram showing processing of the hover request." />
 
 The \[hover\_sequence\] shows handling of the hover request in the language server. The hover request is sent from the LSP client to the `lsp_server` when the user hovers over the text of a file. The hover request contains location of the mouse cursor in text, i.e. the name of the file, the number of line and column where the cursor is. The LSP client then expects a response containing a string (possibly written in markdown language) to be shown in a tooltip box.
 
