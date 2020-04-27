@@ -64,7 +64,7 @@ When copy is visited, copy member invocation is created and pushed in the copy s
 
 This stacks are responsible for the nests of opened files (source stack) and what they are opened for (processing stack). As the relation of source entry and processing entry is one-to-many, the information is stored in two arrays rather than one.
 
-When statement processor (see \[lab06:sect_proc\]) is changed (e.g. macro or copy definition is processed, lookahead is needed, ...), this information is stored in the processing stack. If a new file is opened during this change then source stack is updated as well.
+When [[statement processor|statement processors]] is changed (e.g. macro or copy definition is processed, lookahead is needed, ...), this information is stored in the processing stack. If a new file is opened during this change then source stack is updated as well.
 
 Source stack contains:
 
@@ -188,27 +188,27 @@ ORG instruction can arbitrarily move location counter’s value forward and back
 
 HLASM forbids cyclic symbol definition. This component maintains dependencies between symbols and detects possible cycles. Let us describe the main components of dependency resolving.
 
-Dependant  
+- **Dependant**  
 is a structure used in the symbol dependency tables. It encapsulates objects that can be dependent on another. Dependant object can be a *symbol*, *symbol attribute* and *space*.
 
-Dependable  
+- **Dependable**  
 interface is implemented by a class if its instance can contain dependencies. The interface has a method to retrieve a structure holding the respective *dependants*.
 
-Resolvable  
+- **Resolvable**  
 interface adds up to the dependable interface. It is implemented by objects that serve as values assignable to *depednants*. It provides methods to return *symbol value* with help of the dependency solver.
 
-Dependency solver  
+- **Dependency solver**  
 is an interface that can return value of the symbol providing its identifier. It is implemented by Ordinary assembly context.
 
 Having described building blocks, we can move to the symbol dependency tables composition.
 
-Dependency map  
+- **Dependency map**  
 is the primary storage of dependencies. It has *dependants* as keys and *resolvables* as values. The semantics for pair *(D,R)* is that D is dependent on the dependencies from R. Each time new dependency is added, this map is searched for cycle.
 
-Dependency sources map  
-serves as a source objects storage of a resolvable in the dependency map. Hence for the pair *(D,R)* from dependency map, source object of *R* is in the dependency source map under the key *D*.
+- **Dependency sources map**  
+    serves as a source objects storage of a resolvable in the dependency map. Hence for the pair *(D,R)* from dependency map, source object of *R* is in the dependency source map under the key *D*.
 
-The source objects are statements. To be more specific, as one statement can be a source for more distinct resolvables, this source map only stores pointers to the *postponed statements storage*.
+    The source objects are statements. To be more specific, as one statement can be a source for more distinct resolvables, this source map only stores pointers to the *postponed statements storage*.
 
-Postponed statements storage  
+- **Postponed statements storage**  
 holds statements that are sources of resolvables in dependency map. The reason they are stored is that they can not be checked yet as they contain dependencies. Therefore, they are postponed in the storage until all of the dependencies are resolved. Then they are passed to the respective checker.

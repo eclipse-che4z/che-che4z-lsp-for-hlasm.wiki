@@ -14,7 +14,7 @@ Following objects passed by analyzer serve as an input for the processing manage
 
 -   *HLASM context tables* that hold current state of the parsed code.
 
--   *Library data* defining the initial state of the manager (whether the file is copy member, macro definition, etc.; see \[lab06:lib_data\]).
+-   *Library data* defining the initial state of the manager (whether the file is copy member, macro definition, etc.; see *Initial state of manager*).
 
 -   *Name* of the processed file.
 
@@ -22,7 +22,7 @@ Following objects passed by analyzer serve as an input for the processing manage
 
 -   *Statement fields parser* for parsing yet unresolved statement fields.
 
--   *Processing tracer* for tracing processed statements (see \[macro_tracer\]).
+-   *Processing tracer* for tracing processed statements (see [[Macro tracer]]).
 
 ### Composition
 

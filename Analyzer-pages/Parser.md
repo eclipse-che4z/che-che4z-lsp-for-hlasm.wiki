@@ -2,7 +2,7 @@ Parser component takes tokens produced by lexer from token stream and recognizes
 
 ### Parser workflow
 
-Parser (in code referenced as `parser_impl`) implements opencode statement provider interface. This means that, according to the statement passing in \[lab06:proc_stat\], parser needs to parse each statement in *two steps*:
+Parser (in code referenced as `parser_impl`) implements opencode statement provider interface. This means that, according to the statement passing in [[Statement providers]], parser needs to parse each statement in *two steps*:
 
 1.  Parser calls rule `label_instr`. It parses label and instruction fields into respective structures. The operand and remark field is stored as a string.
 
@@ -28,7 +28,7 @@ The statement processor can request parser to retrieve statements with this oper
 
 -   *deferred* – operands with not yet known format. Stored as a string.
 
-Each operand format has corresponding *operand structure*. They all inherit abstract `operand` and each have various children for different kinds of the operand format (see the picture below). Assembler and Machine operand structures inherit from *Evaluable operand*. It is a common structure for operand objects that are composed of resolvable objects (see \[symbol_dependency_tables\]).
+Each operand format has corresponding *operand structure*. They all inherit abstract `operand` and each have various children for different kinds of the operand format (see the picture below). Assembler and Machine operand structures inherit from *Evaluable operand*. It is a common structure for operand objects that are composed of resolvable objects (see *Symbol dependency tables* in [[HLASM context tables]).
 
 <img src="img/operand_arch.svg" alt="Operand structure inheritance." />
 

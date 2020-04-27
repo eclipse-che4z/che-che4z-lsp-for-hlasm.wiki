@@ -6,7 +6,7 @@ In contrary to statement processors, statement providers are ordered based on th
 2.  Copy definition statement provider
 3.  Opencode statement provider
 
-In each iteration of processing manager (see \[lab06:mngr_loop\]), providers are asked whether they have statements to provide based on the ordering. That is because after each iteration, a provider with greater priority than the previously used one can be activated.
+In each iteration of [[processing manager]], providers are asked whether they have statements to provide based on the ordering. That is because after each iteration, a provider with greater priority than the previously used one can be activated.
 
 | **Processors** | Macro provider ends | Copy provider ends | Opencode provider ends |
 |:---------------|:---:|:---:|:---:|
@@ -15,11 +15,11 @@ In each iteration of processing manager (see \[lab06:mngr_loop\]), providers are
 | **Macro**      | finish | continue | finish |
 | **Lookahead**  | finish | continue | finish |
 
-For the main loop to be correctly defined, the end of opencode provider triggers terminal condition for all statement processors. Hence, when opencode provider finishes then all the processors finish as well and the processing ends (see \[tab06:term_cond\]).
+For the main loop to be correctly defined, the end of opencode provider triggers terminal condition for all statement processors. Hence, when opencode provider finishes then all the processors finish as well and the processing ends (see the table above).
 
 #### Statement passing
 
-In HLASM language, it is difficult to parse statements into one common structure due to its *representational ambiguity*; the major difference between operand fields of different instruction formats. Moreover, when parsing statements, the instruction format can be yet unknown. Therefore, operand fields are stored as strings. This means that during statement passing when instruction format is deduced, the provider has responsibility to produce correct statement format. The following steps are applied in the statement passing (also see \[fig06:process_next\]):
+In HLASM language, it is difficult to parse statements into one common structure due to its *representational ambiguity*; the major difference between operand fields of different instruction formats. Moreover, when parsing statements, the instruction format can be yet unknown. Therefore, operand fields are stored as strings. This means that during statement passing when instruction format is deduced, the provider has responsibility to produce correct statement format. The following steps are applied in the statement passing (see also the picture below):
 
 1.  Provider retrieves the instruction field part of the statement.
 
@@ -29,7 +29,7 @@ In HLASM language, it is difficult to parse statements into one common structure
 
 4.  Provider returns statement with correct format to the processor.
 
-<img src="img/process_next.svg" alt="The process of statement passing." width="491" />
+<img src="img/process_next.svg" alt="The process of statement passing."/>
 
 #### Copy and Macro definition Provider
 
@@ -41,13 +41,11 @@ For COPY members, recursion is forbidden.
 
 #### Opencode Provider
 
-Opencode provider is active as long as there are statements in the source file. It retrieves statements from the source code with help of lexer and parser (see \[lab06:parser\]).
+Opencode provider is active as long as there are statements in the source file. It retrieves statements from the source code with help of [[lexer]] and [[parser]].
 
 ### Statement field parser
 
-\[lab06:field_parser\]
-
-Statement field parser is an interface passed to the statement providers by processing manager. It is implemented by the parser (see \[lab06:parser\]).
+Statement field parser is an interface passed to the statement providers by processing manager. It is implemented by the [[parser]].
 
 At first, it is used during statement passing. In some cases provider is requested a specific format of a string-stored statement. The string is re-parsed with the according format. Then the field is returned back to the statement provider.
 

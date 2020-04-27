@@ -2,13 +2,11 @@ HLASM differentiates two kinds of expressions: *Conditional Assembly* (CA) and *
 
 # CA Expressions
 
-HLASM evaluates CA expressions during assembly generation. For further details, refer to the \[ca_instr\].
+HLASM evaluates CA expressions during assembly generation. For further details, refer to the [[HLASM overview]].
 
-We employ the ANTLR 4 Parse-Tree Visitors during the expression evaluation. For further detail on ANTLR, refer to \[antlr\].
+We employ the ANTLR 4 Parse-Tree Visitors during the expression evaluation. For further detail on ANTLR, refer to [[Third party libraries]]
 
-In this section, we address the representation and functionality of the expressions themselves. Coupling the expressions with grammar and their evaluation in context is further discussed in \[ca_expr:eval\].
-
-HLASM CA expression is conceptually similar to the expressions in other languages: they support unary and binary operators, functions, variables and literals. Evaluation of expressions is further reviewed in \[ca_expr:eval\]. In HLASM, each expression has a type. *Arithmetic*, *Logic*, *Character* expressions are supported. We implement the logic in the following classes:
+HLASM CA expression is conceptually similar to the expressions in other languages: they support unary and binary operators, functions, variables and literals. In HLASM, each expression has a type. *Arithmetic*, *Logic*, *Character* expressions are supported. We implement the logic in the following classes:
 
 `expression`  
 A pure virtual class that defines a shared interface, operators, and functions. The class also implements evaluation logic for terms and factors.
@@ -18,7 +16,7 @@ The concept of *diagnostics* is fundamental. During the evaluation of an express
 
 The `expression` class implements the evaluation as follows: A `std::deque` of `expression` pointers is passed. The evaluation iterates the list from left to right. Functions, binary, and unary operators consume the rest of the deque.
 
-Some expression symbols can be either HLASM keywords or variable identifiers (see example in \[lst:example_ca_expr\]). Therefore, the resolution of symbols is complicated and cannot be done straight, but instead during the evaluation-time. The order of the expression’s terms and the previous evaluation context is crucial for the disambiguation.
+Some expression symbols can be either HLASM keywords or variable identifiers (see example below). Therefore, the resolution of symbols is complicated and cannot be done straight, but instead during the evaluation-time. The order of the expression’s terms and the previous evaluation context is crucial for the disambiguation.
 
 <!-- -->
         name        operation   operands
@@ -52,17 +50,15 @@ It is a static class with list of all `diagnostic_op` that can be generated from
 
 ## CA expression evaluation
 
-\[ca_expr:eval\]
-
 In the previous section, we described the representation of the CA expressions themselves. In this section, we explain the coupling of CA expressions with grammar via visitor.
 
 The `expression_evaluator` encapsulates the coupling logic between the grammar and the expression logic. That is, the evaluator has a notion about grammar, which translates into C++ expression logic.
 
-The top-level expression first gathers a list of space-separated expressions. The evaluation must be done using a list from left to right (not using a tree) as any token may be a keyword (such as `AND` operator) or variable identifier, depending on a position in an expression (using language keywords as identifiers is allowed in HLASM). For a better understanding, see \[lst:example_ca_expr\]. `expression::evaluate` provides the disambiguation (see \[ca_expr:logic\]).
+The top-level expression first gathers a list of space-separated expressions. The evaluation must be done using a list from left to right (not using a tree) as any token may be a keyword (such as `AND` operator) or variable identifier, depending on a position in an expression (using language keywords as identifiers is allowed in HLASM). `expression::evaluate` provides the disambiguation.
 
 During its work, evaluator substitutes variable and ordinary symbols for their values. To know which values to substitute, evaluator is given *evaluation context*. It consists of objects that are required for correct evaluation: *HLASM context* for symbol values, *attribute provider* for values of symbol attributes that are not yet defined and *library provider* for evaluation of some types of symbol attributes as well.
 
-Lookahead (see \[lab06:look\]) is triggered in conditional assembly expressions when evaluation visits yet undefined ordinary symbol. As this can be rather demanding operation, expression evaluator uses *expression analyzer*. It looks for all the undefined symbol references in expression and collects them to a common collection. Then, the lookahead is triggered to look for all references in the collection. Hence, it is triggered once per expression rather than any time an undefined symbol reference is found.
+Lookahead is triggered in conditional assembly expressions when evaluation visits yet undefined ordinary symbol. As this can be rather demanding operation, expression evaluator uses *expression analyzer*. It looks for all the undefined symbol references in expression and collects them to a common collection. Then, the lookahead is triggered to look for all references in the collection. Hence, it is triggered once per expression rather than any time an undefined symbol reference is found.
 
 # Machine expressions
 
@@ -86,4 +82,4 @@ shows an example representation for one concrete expression.
 
 Machine expressions are also able to evaluate the expressions they represent. The evaluation is done in a recursive manner. It is fairly simple when there are no symbols used in the expression — each node in the tree simply computes the result with basic arithmetic operations.
 
-However, the process can get tricky since expressions may contain e.g. `mach_expr_symbol` whose value is dependant on symbols defined in other parts of source code. Moreover, result of a machine expression may be an absolute value (a number) or relocatable value (an address). The process of symbols resolution is explained in \[symbol_dependency_tables\].
+However, the process can get tricky since expressions may contain e.g. `mach_expr_symbol` whose value is dependant on symbols defined in other parts of source code. Moreover, result of a machine expression may be an absolute value (a number) or relocatable value (an address). The process of symbols resolution is explained in the *symbol dependency tables* section of [[HLASM context tables]].

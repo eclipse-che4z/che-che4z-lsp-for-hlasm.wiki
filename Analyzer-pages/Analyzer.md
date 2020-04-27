@@ -35,7 +35,7 @@ The analyzer provides *reference semantics* as well (holding just a reference of
 
 -   *HLASM context tables reference* — belongs to the owning open-code analyzer.
 
--   *Library data* — states how the dependency file should be treated (see \[lab06:lib_data\]).
+-   *Library data* — states how the dependency file should be treated (see [[Processing manager]]).
 
 This constructor is called within open-code analyzer by its sub-components when they use the *Parse library provider*.
 
