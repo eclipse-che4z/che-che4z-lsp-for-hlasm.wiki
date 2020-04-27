@@ -1,6 +1,3 @@
-Third party libraries
-=====================
-
 The project uses several third party libraries. Some of them are needed by language server to parse LSP messages and communicate through DAP. Also, we use a third party library to recognize syntax of HLASM.
 
 - [**ASIO C++ library**](https://think-async.com/Asio/)  

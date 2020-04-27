@@ -1,6 +1,3 @@
-HLASM overview
-==============
-
 Ordinary assembly languages consist solely of ordinary machine instructions. High-level assemblers generally extend them with features commonly found in high-level programming languages, such as control statements similar to *if, while, for* as well as custom callable macros.
 
 IBM High Level Assembler (HLASM) satisfies this definition and adds other features, which will be described in this section.

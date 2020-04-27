@@ -1,6 +1,3 @@
-Architecture overview
-=====================
-
 <img src="img/language-server-sequence.png" alt="LSP session example. (source: https://microsoft.github.io/language-server-protocol/overview )" />
 
 <img src="img/hlasm_architecture.svg" alt="The architecture of HLASM Plugin" />
