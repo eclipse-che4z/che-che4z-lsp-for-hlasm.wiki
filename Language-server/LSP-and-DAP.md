@@ -14,7 +14,6 @@ The main purpose of the LSP is to allow the language server to provide language-
     | textDocument/hover      |The client sends a position in an open file where the user is pointing with the cursor. The server responds with a string to be shown in a tooltip window.|
     | textDocument/completion |The client sends a position in an open file and how a completion box was triggered (i.e. with what key, automatically/manually). The server responds with a list of strings suggested for completion at the position.|
     |textDocument/publishDiagnostics|The server sends diagnostics to the client. A diagnostic represents a problem with the source code, e.g. compilation errors and warnings.|
-    |
 
 
 -   **Editor state and file content synchronization** Messages from the second category flow mainly from the client to the server and ensure that the server has enough information to correctly analyze source code. All such messages can be found in the following table:
@@ -23,7 +22,6 @@ The main purpose of the LSP is to allow the language server to provide language-
     | textDocument/didOpen <br> textDocument/didChange <br> textDocument/didClose|The server is notified whenever the user opens a file, changes contents of an already open file or closes a file in the editor.|
     | workspace/didChangeWatchedFiles|The client notifies the server when a watched file is changed outside of the editor. Watched files selector is defined when the client is started (in the extension component).|
     | workspace/didChangeWorkspaceFolders|The client notifies the server that the user has opened or closed a workspace.|
-    |
 
 
 -   **LSP initialization and finalization** Lastly, there are several messages that handle protocol initialization and finalization.
