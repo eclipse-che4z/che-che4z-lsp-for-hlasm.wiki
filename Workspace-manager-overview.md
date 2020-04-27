@@ -2,23 +2,19 @@
 
 The architecture (visualized in picture above) of the parser library is organized into the following components:
 
-#### Workspace manager API  
+- **Workspace manager API**  
 The workspace manager provides API for handling various workspace management (e.g. add new workspace), LSP and DAP requests. It may hold multiple workspaces and calls file manager to handle changes in the workspace files.
 
-#### Workspace representation  
+- **Workspace representation**  
 The representation of workspace deals with the relations between its files (dependencies) upon parse request and propagates the parsing further into analyzer. It also retrieves data from the configuration files and it is used for resolving dependency searches by implementing parse library provider.
 
-#### Processor group representation  
-   
-
+- **Processor group representation**  
 The representation of a processor group uses the API of libraries to search for their dependencies. Currently, we only support local libraries, which utilize the file manager for their file information retrieval.
 
-#### File manager  
-   
-
+- **File manager**  
 The file manager is used by multiple components to handle file management and file searches. It also distinguishes and does conversions between regular files and processor files, which may be used for parsing.
 
-#### Analyzer  
+- **[[Analyzer]]**  
 The analyzer accepts a file along with the information needed for dependency resolution, syntactically and semantically processes it and fills the context tables. The component is further explained in \[chap:analyzer\].
 
 The technical details of each component are further explained in the following sections.
