@@ -1,6 +1,6 @@
 ### Contents
 
-1. [Home](Home.md)
+1. [Home](https://github.com/michalbali256/che-che4z-lsp-for-hlasm/wiki/Home)
 
 **I. Project overview**
 
@@ -20,6 +20,5 @@
 9. [Third party libraries](https://github.com/michalbali256/che-che4z-lsp-for-hlasm/wiki/Third-party-libraries)
 10. [Build instructions](https://github.com/michalbali256/che-che4z-lsp-for-hlasm/wiki/Build-instructions)
 
-[Architecture visualization](https://github.com/michalbali256/che-che4z-lsp-for-hlasm/wiki/Architecture-of-the-project)
-
+[Architecture visualization](https://github.com/michalbali256/che-che4z-lsp-for-hlasm/wiki/Architecture-of-the-project) <br>
 [Grammar visualization](https://github.com/michalbali256/che-che4z-lsp-for-hlasm/wiki/Grammar-visualization)
