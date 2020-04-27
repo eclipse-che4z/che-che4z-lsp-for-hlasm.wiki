@@ -31,7 +31,7 @@ The main purpose of the LSP is to allow the language server to provide language-
 
 LSP is based on [JSON RPC](https://www.jsonrpc.org/specification). There are two types of interaction in JSON RPC: requests and notifications. Both of them carry the information to invoke a method on the recipient side — name of the method and its arguments. The difference between the two is that each request requires a response containing the result of the method, whereas the notifications do not.
 
-The LSP uses the JSON RPC specification and further specifies how messages are transferred and defines methods, their arguments, responses and semantics. A raw message sent from the client to the server is shown in \[hover\_message\].
+The LSP uses the JSON RPC specification and further specifies how messages are transferred and defines methods, their arguments, responses and semantics. A raw message sent from the client to the server is shown in the following snippet:
 
     Content-Length: 123\r\n
     \r\n

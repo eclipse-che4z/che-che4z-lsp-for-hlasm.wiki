@@ -23,7 +23,7 @@ The following table shows the list of all implemented LSP methods and the classe
 |Language feature| textDocument/definition <br> textDocument/references <br> textDocument/hover <br> textDocument/completion|
 |
 
-The DAP server uses only one feature — the Launch feature, which handles stepping through the code and retrieving information about both variables and stack trace. The table \[DAP\_methods\] shows the list of all implemented DAP methods.
+The DAP server uses only one feature — the Launch feature, which handles stepping through the code and retrieving information about both variables and stack trace. The following table shows the list of all implemented DAP methods:
 
 | **Class** | **DAP Method name**              |
 |:----------|:---------------------------------|
@@ -36,6 +36,6 @@ Response with result
 
 According to the LSP and the DAP, the server is required to send messages back to the LSP/DAP client either as responses to requests (e.g. `hover`), notifications (e.g. textDocument/publishDiagnostics notification) or events (e.g. stopped event). Features require reference to an instance of the `response_provider` interface that provides methods `respond` and `notify` for sending messages back to the LSP client. Both LSP and DAP server classes implement the `response_provider` to form protocol-specific JSON with the arguments.
 
-The servers then send the JSON to the LSP/DAP client using the `send_message_provider` interface. At this point, the final complete JSON response is formed. The `send_message_provider` then adds the message header and serializes the JSON using the JSON for Modern C++ library (see \[3rd\_party\]).
+The servers then send the JSON to the LSP/DAP client using the `send_message_provider` interface. At this point, the final complete JSON response is formed. The `send_message_provider` then adds the message header and serializes the JSON using the JSON for Modern C++ library (see [[Third party libraries]]).
 
 The only implementation of the `send_message_provider` interface is the [`dispatcher`](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/IO-handling).
