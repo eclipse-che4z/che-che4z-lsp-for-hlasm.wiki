@@ -20,5 +20,5 @@
 9. [Third party libraries](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Third-party-libraries)
 10. [Build instructions](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Build-instructions)
 
-[Architecture visualization](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Architecture-of-the-project) <br>
+[Architecture visualization](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Architecture-visualization) <br>
 [Grammar visualization](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Grammar-visualization)
