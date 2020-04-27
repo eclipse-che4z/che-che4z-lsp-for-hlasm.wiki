@@ -19,7 +19,13 @@
     5.1 [[Parser library API]] <br>
     5.2 [[Libraries configuration]] <br>
     5.3 [[Workspace manager overview]]
-6. [[Analyzer]]
+6. [[Analyzer]] <br>
+    6.1. [[LSP data collector]] <br>
+    6.2. [[Processing manager]] <br>
+    6.3. [[Instruction format validation]] <br>
+    6.4. [[Lexer]] <br>
+    6.5. [[Parser]] <br>
+    6.6. [[HLASM context tables]]
 7. [[Macro tracer]]
 8. [[Extension]]
 
