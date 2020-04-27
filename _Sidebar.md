@@ -9,7 +9,9 @@
 
 **II. Component description**
 
-4. [Language server](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Language-server)
+4. [Language server](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Language-server/Language-server) <br>
+    4.1 [LSP and DAP](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Language-server/LSP-and-DAP-server) <br>
+    4.2 [Language server overview](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Language-server/Language-server-overview) <br>
 5. [Workspace manager](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Workspace-manager)
 6. [Analyzer](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Analyzer)
 7. [Macro tracer](https://github.com/eclipse/che-che4z-lsp-for-hlasm/wiki/Macro-tracer)
