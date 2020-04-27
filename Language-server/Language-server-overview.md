@@ -1,4 +1,4 @@
-<img src="../img/lang_server.svg" alt="Architecture of language server." />
+<img src="img/lang_server.svg" alt="Architecture of language server." />
 
 The architecture of the Language server component is illustrated in the picture above. It communicates on the standard input/output via LSP with the LSP client and listens on a TCP port to provide DAP support for the macro tracer. The TCP communication is wrapped by class `tcp_handler`, which abstracts from the complexity of communicating through TCP/IP.
 
